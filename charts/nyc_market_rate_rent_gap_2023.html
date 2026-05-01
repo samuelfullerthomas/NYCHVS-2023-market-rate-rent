@@ -1,0 +1,74 @@
+<div style="padding: 1rem 0;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 1.5rem;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">Incumbent median</div>
+      <div style="font-size: 24px; font-weight: 500;">$1,925</div>
+      <div style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px;">moved before 2022</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">New-lease median</div>
+      <div style="font-size: 24px; font-weight: 500;">$2,800</div>
+      <div style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px;">moved 2022 or 2023</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">Gap</div>
+      <div style="font-size: 24px; font-weight: 500; color: #993C1D;">+$875</div>
+      <div style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px;">+45.5% (SE $134)</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #888780;"></span>Incumbents (moved before 2022)</span>
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #D85A30;"></span>New leases (moved 2022–2023)</span>
+  </div>
+
+  <div style="position: relative; width: 100%; height: 320px;">
+    <canvas id="rentChart" role="img" aria-label="Bar chart comparing median market-rate contract rent for incumbent renters versus recent movers across NYC boroughs and citywide. Citywide gap is $875 (45.5%). Manhattan gap is $605 (20%), Brooklyn $562 (31%), Queens $375 (21%), Bronx $400 (29%).">Median market-rate contract rent: incumbents vs new leases. Citywide $1,925 vs $2,800. Bronx $1,400 vs $1,800. Brooklyn $1,838 vs $2,400. Manhattan $2,990 vs $3,595. Queens $1,825 vs $2,200.</canvas>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById('rentChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Citywide', 'Bronx', 'Brooklyn', 'Manhattan', 'Queens'],
+      datasets: [
+        {
+          label: 'Incumbents',
+          data: [1925, 1400, 1838, 2990, 1825],
+          backgroundColor: '#888780',
+          borderRadius: 4,
+        },
+        {
+          label: 'New leases (recent movers)',
+          data: [2800, 1800, 2400, 3595, 2200],
+          backgroundColor: '#D85A30',
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString()
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: (v) => '$' + v.toLocaleString() },
+          grid: { color: 'rgba(128,128,128,0.15)' }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+</script>

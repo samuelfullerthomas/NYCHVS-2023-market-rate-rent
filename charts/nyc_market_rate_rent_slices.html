@@ -1,0 +1,80 @@
+<div style="padding: 1rem 0;">
+  <h3 style="font-size: 16px; font-weight: 500; margin: 0 0 8px;">Tenure-length curve — median market-rate rent by move-in year</h3>
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px;">The further back a tenant moved in, the lower their current rent — incumbents are paying the market that existed when they signed.</p>
+  <div style="position: relative; width: 100%; height: 290px; margin-bottom: 24px;">
+    <canvas id="tenureChart" role="img" aria-label="Line chart of median market-rate contract rent by move-in year cohort, showing rents declining smoothly from $2,900 for 2023 movers down to $1,100 for those who moved before 2000.">Median rent by move-in year: 2023 $2,900, 2022 $2,795, 2021 $2,704, 2020 $2,200, 2019 $2,000, 2017-2018 $1,861, 2014-2016 $1,650, 2010-2013 $1,675, 2000-2009 $1,593, before 2000 $1,100.</canvas>
+  </div>
+
+  <h3 style="font-size: 16px; font-weight: 500; margin: 24px 0 8px;">Gap by bedrooms — citywide, market-rate</h3>
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px;">1- and 2-bedroom units show the largest jump on turnover (50–56%); studios and 3+BR show smaller gaps but with much wider error bars.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #888780;"></span>Incumbents (moved before 2022)</span>
+    <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #D85A30;"></span>New leases (moved 2022–2023)</span>
+  </div>
+  <div style="position: relative; width: 100%; height: 290px;">
+    <canvas id="bedroomsChart" role="img" aria-label="Bar chart comparing median market-rate rent by bedroom count for incumbents vs new leases. Studio: $2,000 vs $2,750 (+37.5%). 1BR: $1,800 vs $2,800 (+55.6%). 2BR: $1,800 vs $2,700 (+50%). 3+BR: $2,150 vs $2,850 (+32.6%).">Studio incumbents $2,000, new $2,750. 1BR incumbents $1,800, new $2,800. 2BR incumbents $1,800, new $2,700. 3+BR incumbents $2,150, new $2,850.</canvas>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById('tenureChart'), {
+    type: 'line',
+    data: {
+      labels: ['Before 2000', '2000-2009', '2010-2013', '2014-2016', '2017-2018', '2019', '2020', '2021', '2022', '2023'],
+      datasets: [{
+        label: 'Median rent',
+        data: [1100, 1593, 1675, 1650, 1861, 2000, 2200, 2704, 2795, 2900],
+        borderColor: '#185FA5',
+        backgroundColor: 'rgba(24, 95, 165, 0.08)',
+        fill: true,
+        tension: 0.25,
+        pointBackgroundColor: '#185FA5',
+        pointRadius: 4,
+        pointStyle: 'circle'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx) => 'Median rent: $' + ctx.parsed.y.toLocaleString() } }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          ticks: { callback: (v) => '$' + v.toLocaleString() },
+          grid: { color: 'rgba(128,128,128,0.15)' }
+        },
+        x: {
+          ticks: { autoSkip: false, maxRotation: 45, minRotation: 30 },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('bedroomsChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Studio', '1BR', '2BR', '3+BR'],
+      datasets: [
+        { label: 'Incumbents',    data: [2000, 1800, 1800, 2150], backgroundColor: '#888780', borderRadius: 4 },
+        { label: 'New leases',    data: [2750, 2800, 2700, 2850], backgroundColor: '#D85A30', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx) => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString() } }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { callback: (v) => '$' + v.toLocaleString() }, grid: { color: 'rgba(128,128,128,0.15)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+</script>
